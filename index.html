@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pagamento PIX</title>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
+
+<style>
+body{
+  background:#0f0f0f;
+  color:#fff;
+  font-family:Arial;
+  text-align:center;
+}
+
+.box{
+  max-width:400px;
+  margin:50px auto;
+  background:#1a1a1a;
+  padding:25px;
+  border-radius:15px;
+  box-shadow:0 0 25px rgba(0,255,120,0.2);
+}
+
+h1{
+  color:#00ff88;
+}
+
+/* 🔥 QR CODE CENTRALIZADO E BONITO */
+#qrcode{
+  display:flex;
+  justify-content:center;
+  align-items:center;
+  margin:20px auto;
+  padding:15px;
+  background:#fff;
+  border-radius:15px;
+  width:fit-content;
+}
+
+textarea{
+  width:100%;
+  height:90px;
+  border:none;
+  border-radius:10px;
+  padding:10px;
+  background:#111;
+  color:#00ff88;
+}
+
+button{
+  width:100%;
+  padding:12px;
+  margin-top:10px;
+  border:none;
+  border-radius:10px;
+  background:#00ff88;
+  font-weight:bold;
+  cursor:pointer;
+}
+
+button:hover{
+  opacity:0.8;
+}
+
+.timer{
+  color:#ff4444;
+  margin-top:10px;
+  font-weight:bold;
+}
+</style>
+</head>
+
+<body>
+
+<div class="box">
+
+<h1>💳 Finalizar Pagamento</h1>
+
+<p>Escaneie o QR Code abaixo:</p>
+
+<div id="qrcode"></div>
+
+<p>Ou copie o código PIX:</p>
+
+<textarea id="pix" readonly>
+00020126360014br.gov.bcb.pix0114+55169973491235204000053039865802BR5924Felipe Eduardo Rodrigues6009Sao Paulo62240520daqr2372620464606078630442FC
+</textarea>
+
+<button onclick="copiar()">📋 Copiar Código</button>
+
+<button onclick="paguei()">✅ Já Paguei</button>
+
+<div class="timer" id="timer">⏳ Expira em 05:00</div>
+
+</div>
+
+<script>
+
+let pixCode = `00020126360014br.gov.bcb.pix0114+55169973491235204000053039865802BR5924Felipe Eduardo Rodrigues6009Sao Paulo62240520daqr2372620464606078630442FC`;
+
+new QRCode(document.getElementById("qrcode"), {
+  text: pixCode,
+  width: 220,
+  height: 220
+});
+
+function copiar(){
+  let texto = document.getElementById("pix");
+  texto.select();
+  document.execCommand("copy");
+  alert("Código PIX copiado!");
+}
+
+function paguei(){
+  window.location.href = "sucesso.html";
+}
+
+let tempo = 300;
+
+setInterval(()=>{
+  tempo--;
+
+  let min = Math.floor(tempo/60);
+  let sec = tempo % 60;
+
+  document.getElementById("timer").innerText =
+    `⏳ Expira em ${min}:${sec < 10 ? '0'+sec : sec}`;
+
+  if(tempo <= 0){
+    document.getElementById("timer").innerText = "⛔ Expirado!";
+  }
+
+},1000);
+
+</script>
+
+</body>
+</html>
